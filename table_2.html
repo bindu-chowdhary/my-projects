@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Nonprofit Pricing</title>
+<style>
+  /* Reset & base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background: #f9fafc;
+    color: #374151;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  /* Container */
+  .container {
+    max-width: 1080px;
+    margin: 3rem auto 4rem;
+    padding: 0 1rem;
+  }
+  /* Heading */
+  h1 {
+    font-weight: 500;
+    font-size: 2.25rem;
+    color: #374151;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Pricing header area */
+  .pricing-header {
+    display: grid;
+    grid-template-columns: 280px repeat(4, 1fr);
+    background: #fff;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 0 2px rgb(0 0 0 / 0.05);
+  }
+
+  /* Left image cell */
+  .header-image {
+    padding: 2.5rem 2rem 1rem 2rem;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Illustration styling */
+  .header-image img {
+    border-radius: 12px;
+    max-width: 200px;
+    max-height: 180px;
+    object-fit: contain;
+  }
+
+  /* Pricing plan titles and descriptions */
+  .plan {
+    border-left: 1px solid #e2e8f0;
+    padding: 2.5rem 1.5rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .plan h3 {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1e293b;
+  }
+  .plan p {
+    margin: 0 0 1.25rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.3;
+  }
+
+  /* Buttons */
+  .btn {
+    background-color: #0284c7;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 0.5rem 1.15rem;
+    margin: 0 auto 0.7rem;
+    box-shadow: 0 4px 6px rgb(2 132 199 / 0.4);
+    user-select: none;
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+  }
+  .btn.contact {
+    background-color: #0284c7;
+  }
+  .btn:focus,
+  .btn:hover {
+    background-color: #0369a1;
+  }
+  .learn-more {
+    font-size: 0.75rem;
+    color: #64748b;
+    text-decoration: underline;
+    cursor: pointer;
+    user-select: none;
+  }
+  .learn-more:hover,
+  .learn-more:focus {
+    color: #0c4a6e;
+  }
+
+  /* Pricing table */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    table-layout: fixed;
+    background: #fff;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 0 2px rgb(0 0 0 / 0.05);
+  }
+
+  /* Section Headers in table */
+  .section-header {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #475569;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  /* Table cells */
+  th, td {
+    padding: 1rem 1.25rem;
+    font-size: 0.875rem;
+    color: #475569;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+    color: #334155;
+  }
+  th {
+    font-weight: 600;
+  }
+
+  /* Tooltip style (simple) with question mark circle icons next to pricing rows */
+  .tooltip {
+    position: relative;
+    cursor: help;
+  }
+  .tooltip-icon {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background-color: #94a3b8;
+    color: white;
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 700;
+    text-align: center;
+    user-select: none;
+  }
+  .tooltip:hover .tooltip-text,
+  .tooltip:focus .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+  .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    background-color: #475569;
+    color: #f8fafc;
+    text-align: center;
+    border-radius: 4px;
+    padding: 6px 8px;
+    position: absolute;
+    z-index: 10;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 180px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    transition: opacity 0.2s ease-in-out;
+    pointer-events: none;
+  }
+  .tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: #475569 transparent transparent transparent;
+  }
+
+  /* Check mark icon (inline SVG) */
+  .checkmark {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    color: #22c55e;
+    vertical-align: middle;
+  }
+
+  /* Link styling for Contact us inside table */
+  .contact-link {
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .contact-link:hover,
+  .contact-link:focus {
+    text-decoration: underline;
+  }
+
+  /* Responsive tweaks */
+  @media screen and (max-width: 720px) {
+    .pricing-header {
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-radius: 8px;
+    }
+    .header-image {
+      border-right: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.5rem 1rem 1rem;
+    }
+    .plan {
+      border-left: none;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1rem 1rem 1rem;
+    }
+    table {
+      font-size: 0.75rem;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <main class="container" role="main" aria-label="Pricing section">
+    <h1>Simple nonprofit pricing</h1>
+
+    <section aria-labelledby="pricing-header" class="pricing-header" role="region">
+      <div class="header-image" aria-hidden="true">
+        <img src="sc.jpg" 
+             alt="image" onerror="this.style.display='none'" />
+      </div>
+
+      <article class="plan" aria-labelledby="plan1">
+        <h3 id="plan1">GoFundMe</h3>
+        <p>Quick and easy online crowdfunding</p>
+        <button class="btn" type="button">Get Started</button>
+        <a href="#" class="learn-more" tabindex="0">Learn more</a>
+      </article>
+      <article class="plan" aria-labelledby="plan2">
+        <h3 id="plan2">Essential</h3>
+        <p>All the basics for event &amp; team crowdfunding</p>
+        <button class="btn" type="button">Get Started</button>
+        <a href="#" class="learn-more" tabindex="0">Learn more</a>
+      </article>
+      <article class="plan" aria-labelledby="plan3">
+        <h3 id="plan3">Premium</h3>
+        <p>Everything you need to grow your nonprofit</p>
+        <button class="btn contact" type="button">Contact Us</button>
+        <a href="#" class="learn-more" tabindex="0">Learn more</a>
+      </article>
+      <article class="plan" aria-labelledby="plan4">
+        <h3 id="plan4">Enterprise</h3>
+        <p>Advanced features for scaling your nonprofit</p>
+        <button class="btn contact" type="button">Contact Us</button>
+        <a href="#" class="learn-more" tabindex="0">Learn more</a>
+      </article>
+    </section>
+
+    <table role="table" aria-label="Nonprofit pricing details">
+      <thead>
+        <tr><td colspan="5" class="section-header" role="rowheader">pricing</td></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">
+            Plan cost
+            <span class="tooltip" tabindex="0" aria-label="Plan cost explanation.">
+              <span class="tooltip-icon" aria-hidden="true">?</span>
+              <span class="tooltip-text" role="tooltip">The monthly or annual recurring fee for using the plan.</span>
+            </span>
+          </th>
+          <td>Free</td>
+          <td>Free</td>
+          <td><a href="#" class="contact-link">Contact us</a></td>
+          <td><a href="#" class="contact-link">Contact us</a></td>
+        </tr>
+        <tr>
+          <th scope="row">
+            Platform fee
+            <span class="tooltip" tabindex="0" aria-label="Platform fee explanation.">
+              <span class="tooltip-icon" aria-hidden="true">?</span>
+              <span class="tooltip-text" role="tooltip">Percentage of your raised amount taken by the platform.</span>
+            </span>
+          </th>
+          <td>0%</td>
+          <td>5%</td>
+          <td>3%</td>
+          <td><a href="#" class="contact-link">Contact us</a></td>
+        </tr>
+        <tr>
+          <th scope="row">Payment processing</th>
+          <td>2.9% + 30¢</td>
+          <td>2.9% + 30¢</td>
+          <td>2.4% + 30¢</td>
+          <td><a href="#" class="contact-link">Contact us</a></td>
+        </tr>
+
+        <tr><td colspan="5" class="section-header" role="rowheader">Features</td></tr>
+
+        <tr>
+          <th scope="row">Unlimited fundraising campaigns</th>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Easy access to funds</th>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Mobile optimized</th>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Basic donor data</th>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Team fundraising</th>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Unlimited fundraising events</th>
+          <td></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+        <tr>
+          <th scope="row">Comprehensive donor data</th>
+          <td></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+          <td><svg class="checkmark" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

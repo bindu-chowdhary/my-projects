@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="400" height="400" style="border: 2px solid red">
+        <script>
+            var canvas = document.getElementById("myCanvas");
+            var c= canvas.getContext("2d");
+            c.fillStyle="chocolate";
+            c.fillRect(100,100,100,100);
+            c.beginPath();
+            c.moveTo(50,300);
+            c.lineTo(300,200);
+            c.strokeStyle="blue";
+            c.stroke();
+            c.beginPath();
+            c.arc(95,350,40,0,2*Math.PI); 
+            c.strokeStyle="green";
+            c.stroke();
+            c.font="30px Arial";
+            c.fillStyle="silver";
+            c.fillText("DS",150,50);
+            c.font="30px Arial";
+            c.strokeStyle="dark cyne";
+            c.strokeText("Bindu Chowdhary",150,90);
+        </script>
+
+
+    </canvas>
+</body>
+</html>

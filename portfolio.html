@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bindu Chowdhary — Portfolio</title>
+  <meta name="description" content="Personal portfolio — projects, skills, contact." />
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #06b6d4; /* teal-ish */
+      --glass: rgba(255,255,255,0.04);
+      --radius: 14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071023 0%, #0b1724 60%);color:#e6eef6}
+    a{color:inherit;text-decoration:none}
+
+    .container{max-width:1100px;margin:32px auto;padding:24px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:grid;place-items:center;font-weight:700}
+    nav{display:flex;gap:12px}
+    nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600}
+    nav a:hover{background:var(--glass);color:#fff}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+    .intro h1{margin:0;font-size:32px;line-height:1.01}
+    .intro p{color:var(--muted);margin:12px 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#022;padding:10px 14px;border-radius:10px;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .profile{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .avatar{width:140px;height:140px;border-radius:18px;overflow:hidden;}
+    .avatar img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+    .meta{color:var(--muted);font-size:14px}
+
+    /* Projects grid */
+    section{margin-top:28px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01))}
+    .project h3{margin:0 0 8px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Skills */
+    .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .skill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer{opacity:0.8;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr 300px}
+    }
+    @media (max-width:780px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* small helpers */
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">BC</div>
+        <div>
+          <div style="font-weight:700">Bindu Chowdhary</div>
+          <div style="font-size:13px;color:var(--muted)">Web developer • Student • Problem solver</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h1>Hi — I'm <span style="color:var(--accent)">Bindu</span>.</h1>
+          <p>I'm a B.Tech student building responsive websites, small web apps, and learning Web development and Web Technologies.  simple code, and practical projects.</p>
+
+          <div class="tags">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React (learning)</div>
+          </div>
+
+          <div style="margin-top:18px" class="cta">
+            <a class="btn" href="#projects">See projects</a>
+            <a class="btn ghost" href="#contact">Hire / Contact</a>
+          </div>
+
+          <div style="margin-top:18px" class="muted">Available for freelance and part-time work. Based in India.</div>
+        </div>
+
+        <aside class="card profile">
+          <div class="avatar">
+            <img src="bindu chowdhary.jpg" alt="Bindu Chowdhary" />
+          </div>
+          <div style="text-align:center">
+            <div style="font-weight:700">Bindu Chowdhary</div>
+            <div class="meta">B.Tech student </div>
+          </div>
+
+          <div style="width:100%;margin-top:12px">
+            <div class="muted" style="font-size:13px">Quick contact</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <a class="btn" href="mailto:binduchowdhary4@gmail.com">Email</a>
+              <a class="btn ghost" href="#contact">Message</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin:8px 0">Projects</h2>
+        <div class="grid">
+          <article class="project card">
+            <h3>Online Fitness & Diet Planner</h3>
+            <p>A responsive site connecting users and trainers. Includes user/trainer roles, 7-day diet plan UI, and progress tracking mockups.</p>
+            <div style="margin-top:10px" class="muted">HTML • CSS • JS</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2 style="margin:8px 0">Skills</h2>
+        <div class="card" style="padding:18px">
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">SQL</div>
+          </div>
+
+          <div style="margin-top:12px" class="muted">I enjoy learning new frameworks and building small Web projects. Open to internships and part-time work.</div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="margin:8px 0">Contact</h2>
+        <div class="card" style="padding:18px">
+          <div class="contact-grid">
+            <div>
+              <div class="muted">Prefer email? Write to:</div>
+              <div style="font-weight:700;margin-top:6px">binduchowdhary4@gmail.com</div>
+
+              <div style="margin-top:14px" class="muted">Follow me</div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <a class="skill" href="https://github.com/bindu-chowdhary" target="_blank">GitHub</a>
+                <a class="skill" href="https://www.linkedin.com/in/bindu-chowdhary/" target="_blank">LinkedIn</a>
+                <a class="skill" href="#">Instagram</a>
+              </div>
+            </div>
+
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+
+              <label for="email" style="margin-top:8px">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@domain.com" required />
+
+              <label for="message" style="margin-top:8px">Message</label>
+              <textarea id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="btn" type="submit">Send message</button>
+                <button class="btn ghost" type="reset">Clear</button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="muted">© 2025 Bindu Chowdhary </div>
+      <div class="muted">Made with HTML • CSS • JS</div>
+    </footer>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill all fields.');
+        return;
+      }
+      // For demo: open mailto (user can replace with real backend)
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(message + '\n\n--\n' + name + ' | ' + email);
+      window.location.href = `mailto:binduchowdhary4@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
